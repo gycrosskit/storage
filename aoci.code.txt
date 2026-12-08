@@ -7,7 +7,7 @@ AGENTS.md[SW7S]: F:约束组件存储兼容、受控验证和 AOCI 认知维护 
 GycStorage.podspec[FV7T]: F:声明原生 Swift 存储 Pod、native 精确 Tag 和 MMKV 依赖 | R:code:ios/Sources/GycStorage/GycMmkvStorage.swift | A:GycStorage | S:依赖官方 MMKV 2.4.3，原生产品不嵌 Shared 或第二套 Kotlin runtime
 LICENSE[SG3M]: F:声明 Apache 2.0 授权、分发义务与免责声明 | R:- | A:- | S:-
 Package.swift[FV7T]: F:发布 iOS 14 起的 GycStorage Swift 产品并固定 MMKV 2.4.3 | R:code:ios/Sources/GycStorage/GycMmkvStorage.swift | A:GycStorage | S:本 manifest 为 Swift 5.9，上游依赖 manifest 的实际工具链要求另验
-README.md[SD7T]: F:提供KMP与原生存储产品、正式安装和最小用法并链接AOCI与平台合同 | R:code:docs/接入指南.md,code:docs/功能与平台差异.md | A:- | S:业务Key、账号、目录与清理时机由宿主持有，已发布消费不代验旧数据升级
+README.md[SD7T]: F:提供存储产品正式坐标、用法及API20 HAR候选边界 | R:code:docs/接入指南.md,code:docs/功能与平台差异.md | A:- | S:HAR patch不升级Maven或Swift渠道；业务Key与目录由宿主持有，已发布消费不代验旧数据升级
 build.gradle.kts[FV6T]: F:配置 KMP 插件、统一 storage 版本和 Maven 许可证 | R:code:storage-core/build.gradle.kts,code:storage-mmkv/build.gradle.kts | A:- | S:VERSION 缺省为 1.0.0，原生包与 Maven 分别验收
 gradle.properties[FV4T]: F:设置 Gradle 堆、AndroidX 与禁用目标处理 | R:- | A:- | S:-
 gradlew[EV4S]: F:解析 Unix Java 环境并转发参数给 Gradle Wrapper | R:code:gradle/wrapper/gradle-wrapper.properties | A:- | S:-
@@ -17,8 +17,8 @@ jitpack.yml[FV5T]: F:选择 JDK 21 并调用 storage 冻结归档安装入口 | 
 settings.gradle.kts[FV6T]: F:声明插件与依赖镜像并注册 core 和 mmkv 两个 Gradle 模块 | R:code:storage-core/build.gradle.kts,code:storage-mmkv/build.gradle.kts | A:- | S:Kuikly 独占腾讯仓读取完整 module，避免仅 POM 镜像回落错误根 JAR
 
 ===/Users/guoyang/.codex/worktrees/aoci-storage/storage/docs/===
-功能与平台差异.md[SD8T]: F:规定 UTF-8 bytes、缺失与失败、原子更新及三端存储差异 | R:code:storage-core/src/commonMain/kotlin/com/dgtang/live/data/local/NativeKeyValueStore.kt | A:- | S:仅 Android 对非法 UTF-8 回退旧字符串解码；其他端失败，不能擅自回写
-开发与验证.md[SV7T]: F:定义轻量替身、SDK、独立消费及各渠道冻结发布的验收入口 | R:code:scripts/archive-prebuilt.sh,code:verification/ios/run.sh | A:- | S:Node 与 Swift 替身不能代替真实 MMKV SDK、HAR 或设备数据升级
+功能与平台差异.md[SD8T]: F:规定UTF-8 bytes、失败、原子更新及三端存储差异 | R:code:storage-core/src/commonMain/kotlin/com/dgtang/live/data/local/NativeKeyValueStore.kt | A:- | S:仅Android对非法UTF-8回退旧字符串解码；其他端失败，不能擅自回写；API20候选不复用旧版产物证据
+开发与验证.md[SV7T]: F:定义轻量替身、SDK、独立消费及各渠道冻结发布入口 | R:code:scripts/archive-prebuilt.sh,code:verification/ios/run.sh | A:- | S:API20需核对最终HAR和传递依赖最低版本；Node与Swift替身不代替真实MMKV、HAR或设备升级
 接入指南.md[SD8T]: F:说明应用级StoreID与目录装配、Swift adapter及OHOS TSFN接线，安装坐标集中到README | R:code:README.md,code:ios/Sources/GycStorage/GycStorageModule.swift,code:ohos/storage-native/src/main/ets/NativeMmkvStorage.ets | A:- | S:同物理Store只装配一个Kotlin实例；主线程不得同步等待发起请求的后台任务
 
 ===/Users/guoyang/.codex/worktrees/aoci-storage/storage/gradle/===
@@ -35,7 +35,7 @@ GycStorageModule.swift[LD7T]: F:声明原生读取成功标志与五个存储操
 app.json5[FV4T]: F:声明 OHOS 存储产品包名、版本与图标标签引用 | R:code:ohos/build-profile.json5 | A:- | S:-
 
 ===/Users/guoyang/.codex/worktrees/aoci-storage/storage/ohos/===
-build-profile.json5[FV6T]: F:为 StorageNative 登记 HarmonyOS API 22 产品与模块目标 | R:code:ohos/storage-native/build-profile.json5 | A:- | S:target 与 compatible 均为 6.0.2(22)
+build-profile.json5[FV6T]: F:登记StorageNative最低API20产品及模块目标 | R:code:ohos/storage-native/build-profile.json5 | A:- | S:target保持6.0.2(22)，仅compatible降至6.0.0(20)
 hvigorfile.ts[EV5T]: F:将 OHOS 工程绑定到官方 appTasks 构建系统 | R:code:ohos/build-profile.json5 | A:- | S:-
 oh-package.json5[FV4T]: F:声明 OHOS 根工程模型与包描述 | R:code:ohos/storage-native/oh-package.json5 | A:- | S:-
 
@@ -43,13 +43,13 @@ oh-package.json5[FV4T]: F:声明 OHOS 根工程模型与包描述 | R:code:ohos/
 hvigor-config.json5[FV4T]: F:固定 Hvigor 模型版本并保留执行与日志配置入口 | R:code:ohos/hvigorfile.ts | A:- | S:-
 
 ===/Users/guoyang/.codex/worktrees/aoci-storage/storage/ohos/storage-native/===
-CHANGELOG.md[SD4T]: F:记录原生存储首版能力、旧格式兼容与桥接边界 | R:code:ohos/storage-native/README.md | A:- | S:其中待发布描述为历史记录，当前渠道状态需核对根 README
+CHANGELOG.md[SD4T]: F:记录原生存储API20候选与首版能力及兼容边界 | R:code:ohos/storage-native/README.md | A:- | S:待发布是对应版本历史状态，当前渠道状态核对根README和回执
 Index.ets[ED5T]: F:公开 NativeMmkvStorage 作为原生 HAR 的唯一 ArkTS 入口 | R:code:ohos/storage-native/src/main/ets/NativeMmkvStorage.ets | A:NativeMmkvStorage | S:-
 LICENSE[SG3M]: F:随 HAR 分发 Apache 2.0 授权与免责条款 | R:code:LICENSE | A:- | S:-
-README.md[SD6T]: F:说明纯 ArkTS 存储安装、应用级 owner 及包内桥接头文件 | R:code:docs/接入指南.md | A:- | S:内含待发布历史表述，当前渠道状态应核对根 README 与发布回执
+README.md[SD6T]: F:说明API20原生HAR候选安装、应用owner与桥头文件接线 | R:code:docs/接入指南.md | A:- | S:私库scope及认证由宿主配置；候选未发布，原有驱动和MMKV依赖不变
 build-profile.json5[FV5T]: F:为原生 HAR 声明 stageMode 和 HarmonyOS 默认目标 | R:code:ohos/build-profile.json5 | A:- | S:-
 hvigorfile.ts[EV5T]: F:使用官方 harTasks 构建原生 StorageNative 模块 | R:code:ohos/storage-native/build-profile.json5 | A:- | S:-
-oh-package.json5[FV7T]: F:声明 storage-native 1.0.0 公开入口及精确 MMKV 依赖 | R:code:ohos/storage-native/Index.ets | A:- | S:官方 MMKV 固定 2.4.3，不能将私有 OHPM 分发描述为官方 Registry 上架
+oh-package.json5[FV7T]: F:声明storage-native 1.0.1公开入口与精确MMKV依赖 | R:code:ohos/storage-native/Index.ets | A:- | S:官方MMKV固定2.4.3；私有OHPM分发不代表官方Registry上架
 
 ===/Users/guoyang/.codex/worktrees/aoci-storage/storage/ohos/storage-native/src/main/ets/===
 NativeMmkvStorage.ets[PD9T]: F:把同步 JSON 存储请求分派到缓存的 MMKV 实例并保持 UTF-8 bytes | R:code:ohos/storage-native/src/main/resources/rawfile/native/gyc_storage_bridge.h | A:NativeMmkvStorage.initialize,NativeMmkvStorage.invoke | S:StoreID 限小写字母开头；缺失与解码失败分开；删除后核对，保留值不清空重写；异常不输出业务 Key 或值
@@ -120,7 +120,7 @@ Consumer.swift[TD5T]: F:通过发布 GycStorage 产品创建符合公开协议�
 app.json5[FV3T]: F:声明 OHOS 独立消费工程的测试包身份与版本 | R:code:verification-ohos/build-profile.json5 | A:- | S:-
 
 ===/Users/guoyang/.codex/worktrees/aoci-storage/storage/verification-ohos/===
-build-profile.json5[TV5T]: F:为 OHOS 独立 HAR 消费配置 API22 产品及 StorageConsumer 模块 | R:code:verification-ohos/consumer/build-profile.json5 | A:- | S:-
+build-profile.json5[TV5T]: F:为独立HAR消费配置最低API20产品和StorageConsumer模块 | R:code:verification-ohos/consumer/build-profile.json5 | A:- | S:target保持API22，与生产工程使用相同最低版本
 hvigorfile.ts[EV4T]: F:给 OHOS 独立消费者绑定官方 appTasks 根构建入口 | R:code:verification-ohos/build-profile.json5 | A:- | S:-
 oh-package.json5[FV3T]: F:声明独立 OHOS 消费根工程的模型与包说明 | R:code:verification-ohos/consumer/oh-package.json5 | A:- | S:-
 storage_bridge.cmake[TV8T]: F:从本次解包的 HAR 目录加入实际桥头文件并启用 C++17 | R:code:ohos/storage-native/src/main/resources/rawfile/native/gyc_storage_bridge.h | A:- | S:包目录未指定或头文件缺失即失败，不能回落到仓库源文件冒充消费
@@ -130,7 +130,7 @@ storage_install.cpp[ID7T]: F:演示宿主以自有安装符号把 NAPI 连接到
 Index.ets[TD6T]: F:通过 OHPM 公开入口创建并初始化原生存储实例 | R:code:verification-ohos/consumer/oh-package.json5 | A:storage | S:目录由调用方传入，包可编译不能代验真实设备数据
 build-profile.json5[FV4T]: F:声明独立 HAR 消费模块使用 stageMode 默认目标 | R:code:verification-ohos/build-profile.json5 | A:- | S:-
 hvigorfile.ts[EV4T]: F:为 OHOS 独立消费者挂接官方 harTasks | R:code:verification-ohos/consumer/build-profile.json5 | A:- | S:-
-oh-package.json5[TV6T]: F:将独立 OHOS 消费者固定到 storage-native 1.0.0 发布依赖 | R:code:verification-ohos/consumer/Index.ets | A:- | S:Registry 认证由宿主提供，不提交凭据
+oh-package.json5[TV6T]: F:固定独立OHOS消费者的storage-native 1.0.1依赖 | R:code:verification-ohos/consumer/Index.ets | A:- | S:Registry认证由宿主提供，不提交凭据
 
 ===/Users/guoyang/.codex/worktrees/aoci-storage/storage/verification-ohos/consumer/src/main/===
 module.json5[FV3T]: F:声明 StorageConsumer 为默认设备和平板的 HAR 模块 | R:code:verification-ohos/consumer/build-profile.json5 | A:- | S:-
