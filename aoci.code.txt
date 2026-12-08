@@ -18,7 +18,7 @@ settings.gradle.kts[FV6T]: F:声明插件与依赖镜像并注册 core 和 mmkv 
 
 ===/Users/guoyang/.codex/worktrees/aoci-storage/storage/docs/===
 功能与平台差异.md[SD8T]: F:规定UTF-8 bytes、失败、原子更新及三端存储差异 | R:code:storage-core/src/commonMain/kotlin/com/dgtang/live/data/local/NativeKeyValueStore.kt | A:- | S:仅Android对非法UTF-8回退旧字符串解码；其他端失败，不能擅自回写；API20候选不复用旧版产物证据
-开发与验证.md[SV7T]: F:定义轻量替身、SDK、独立消费及各渠道冻结发布入口 | R:code:scripts/archive-prebuilt.sh,code:verification/ios/run.sh | A:- | S:API20需核对最终HAR和传递依赖最低版本；Node与Swift替身不代替真实MMKV、HAR或设备升级
+开发与验证.md[SV7T]: F:定义轻量替身、SDK 编译、独立消费及各渠道冻结发布入口 | R:code:scripts/build.sh,code:scripts/archive-prebuilt.sh,code:verification/ios/run.sh | A:- | S:验证用 iOS 15 与发布包平台约束独立。API20 核对最终 HAR 和传递依赖，替身不代替真实 MMKV、HAR 或设备升级
 接入指南.md[SD8T]: F:说明应用级StoreID与目录装配、Swift adapter及OHOS TSFN接线，安装坐标集中到README | R:code:README.md,code:ios/Sources/GycStorage/GycStorageModule.swift,code:ohos/storage-native/src/main/ets/NativeMmkvStorage.ets | A:- | S:同物理Store只装配一个Kotlin实例；主线程不得同步等待发起请求的后台任务
 
 ===/Users/guoyang/.codex/worktrees/aoci-storage/storage/gradle/===
@@ -62,7 +62,7 @@ gyc_storage_bridge.h[ID9S]: F:提供进程级 C++17 NAPI 分派桥，主线程�
 
 ===/Users/guoyang/.codex/worktrees/aoci-storage/storage/scripts/===
 archive-prebuilt.sh[OV7T]: F:冻结完整九个 Maven publication、校验变体并输出归档及摘要 | R:code:scripts/check-maven.py,code:scripts/jitpack-metadata.py | A:- | S:已有 staging 或归档包括软链均拒绝，不清理旧候选；JVM 字节码上限 55
-build.sh[EV7T]: F:分派三端生产编译、原生 Swift Pod 编译与 Maven 或 HAR 打包 | R:code:scripts/archive-prebuilt.sh,code:GycStorage.podspec | A:- | S:iOS 仅 xcodebuild build 且禁签名；Harmony compile 后构建生产 HAR，不串联测试或消费
+build.sh[EV7T]: F:分派三端生产编译、Swift Pod 编译与 Maven 或 HAR 打包 | R:code:scripts/archive-prebuilt.sh,code:GycStorage.podspec | A:- | S:iOS 15 只用于独立 xcodebuild 调用且禁签名。Harmony compile 后构建生产 HAR，不运行测试或远程消费者
 check-maven.py[OV8S]: F:校验完整 publication、许可证、sidecar、变体引用与产物字节码 | R:code:scripts/archive-prebuilt.sh | A:check_sidecars,check_jvm_bytecode,resolve_artifact | S:SNAPSHOT 按当前 metadata 解析；摘要可缓存但每个 variant 声明仍核验，Android 内嵌 JAR 也检查
 check-public-maven.py[OV8M]: F:核对公开 JitPack 精确 Tag、源码 SHA、publication 和真实下载字节 | R:code:scripts/check-maven.py | A:audit,ready_state,validate_state,validate_component,check_sidecars | S:只轮询明确未就绪状态；身份或清单错立即失败；SHA256/512 sidecar 的 404 单独记录为缺失，不当通过；精确 POM 请求可触发尚未创建的构建
 ci-pin-fork-host.sh[OV6S]: F:在临时 GitHub runner 复用已通过原域名 HTTPS 探测的 Maven 地址 | R:code:settings.gradle.kts | A:- | S:仅 GitHub hosted Linux/macOS 可写 hosts；公共 IP 和证书、200、实际地址须匹配，探测失败继续普通解析
