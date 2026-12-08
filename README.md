@@ -28,7 +28,9 @@ val values = NativeKeyValueStore(native, "app")
 val typed = TypedKeyValueStore(values)
 ```
 
-MMKV 固定 2.4.3。iOS 最低 14；Android 最低 24、compileSdk 36；OHOS 工具链沿用 API22/6.0.2。SPM 的上游 MMKV manifest 需 Swift 6.2，组件没有升级宿主工具链。
+本轮 Harmony HAR 候选为 `@gycrosskit/storage-native@1.0.1`，最低 API20（6.0.0），target 保持 API22（6.0.2）；SDK 打包、产物最低版本与精确版本消费尚待验证。Maven、Git Pod 与 SPM 保持已发布的 `1.0.0`，不随 HAR patch 发布。
+
+MMKV 固定 2.4.3。iOS 最低 14；Android 最低 24、compileSdk 36。SPM 的上游 MMKV manifest 需 Swift 6.2，组件没有升级宿主工具链。
 
 - [AOCI 索引](aoci.txt)：实现职责、依赖和跨端桥接关系。
 - [接入指南](docs/接入指南.md)：目录、实例、Swift adapter 与 OHOS NAPI 接线。

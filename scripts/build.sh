@@ -37,9 +37,10 @@ target 'NativeCompile' do
 end
 POD
       (cd "$native_output" && pod install)
+      # 新版 Xcode 的验证工程需要 iOS 15，发布包的平台约束沿用原规格。
       xcodebuild -project "$native_output/Pods/Pods.xcodeproj" -scheme "$native_pod" \
         -configuration Debug -sdk iphoneos -destination 'generic/platform=iOS' \
-        -derivedDataPath "$native_output/DerivedData" CODE_SIGNING_ALLOWED=NO build
+        -derivedDataPath "$native_output/DerivedData" CODE_SIGNING_ALLOWED=NO IPHONEOS_DEPLOYMENT_TARGET=15.0 build
     done
   fi
   if [[ "$platform" == harmony ]]; then exec bash scripts/build.sh package --platform harmony; fi
