@@ -3,7 +3,7 @@
 ===/Users/guoyang/.codex/worktrees/aoci-storage/storage/===
 .gitattributes[FC4T]: F:约束文本为 LF 检出以稳定跨平台 AOCI 原始字节指纹 | R:- | A:- | S:-
 .gitignore[FC4T]: F:隔离 Gradle、Swift、OHOS 缓存及本机连接配置 | R:- | A:- | S:仅 Git 忽略不能替代 AOCI 的机器路径 Scope 排除
-AGENTS.md[SW7S]: F:约束组件存储兼容、受控验证和 AOCI 认知维护 | R:code:docs/功能与平台差异.md | A:- | S:旧 StoreID、UTF-8 bytes、同实例锁与保留值不可因迁移改变
+AGENTS.md[SW7T]: F:约束存储兼容、受控验证、改动授权及按任务范围进行的索引维护 | R:code:docs/功能与平台差异.md | A:- | S:保留 MMKV StoreID、UTF-8 字节及同实例写锁，区分读取失败和缺失，removeAllExcept 不能清空保留值
 GycStorage.podspec[FV7T]: F:声明原生 Swift 存储 Pod、native 精确 Tag 和 MMKV 依赖 | R:code:ios/Sources/GycStorage/GycMmkvStorage.swift | A:GycStorage | S:依赖官方 MMKV 2.4.3，原生产品不嵌 Shared 或第二套 Kotlin runtime
 LICENSE[SG3M]: F:声明 Apache 2.0 授权、分发义务与免责声明 | R:- | A:- | S:-
 Package.swift[FV7T]: F:发布 iOS 14 起的 GycStorage Swift 产品并固定 MMKV 2.4.3 | R:code:ios/Sources/GycStorage/GycMmkvStorage.swift | A:GycStorage | S:本 manifest 为 Swift 5.9，上游依赖 manifest 的实际工具链要求另验
