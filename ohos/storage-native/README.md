@@ -1,11 +1,11 @@
 # @gycrosskit/storage-native
 
-提供纯 ArkTS MMKV 驱动和 C++17 桥头文件。`1.0.0` 已发布到受管私有 OHPM；本轮 `1.0.1` 候选将最低 HarmonyOS 版本降至 API20（6.0.0），target 保持 API22（6.0.2），不改变驱动、存储格式或 MMKV 2.4.3 依赖。SDK 打包、产物最低版本与消费尚待验证。
+提供纯 ArkTS MMKV 驱动和 C++17 桥头文件。`1.0.0` 已发布到受管私有 OHPM；本轮 `1.0.2` 候选将最低 HarmonyOS 版本降至 API14（5.0.2），target 保持 API22（6.0.2），不改变驱动、存储格式或 MMKV 2.4.3 依赖。SDK 打包、产物最低版本与消费尚待验证。
 
 配置受管私有 Registry 的 scope 与认证后，按精确版本安装；以下候选尚未发布：
 
 ```sh
-ohpm install @gycrosskit/storage-native@1.0.1
+ohpm install @gycrosskit/storage-native@1.0.2
 ```
 
 宿主以应用级实例持有 `NativeMmkvStorage`，显式注入原 `filesDir/mmkv` 与 `cacheDir`。安装函数由宿主提供，组件不依赖 Shared、Renderer 或宿主专用符号。桥头文件随包位于 `src/main/resources/rawfile/native/gyc_storage_bridge.h`。

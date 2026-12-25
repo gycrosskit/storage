@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-19T08:48:07Z",
-  "updated_at": "2026-12-14T10:34:13Z",
+  "updated_at": "2026-12-25T02:28:13Z",
   "files": {
     ".gitattributes": {
       "role": "index",
@@ -41,15 +41,15 @@
     },
     "README.md": {
       "role": "index",
-      "sha256": "914dede364f6476e32085312b523a81f25369e7d2712bdfe1546de590cbb05ef",
+      "sha256": "7840120837d865fc17001ffc8677d3ab5b84a2c2d6b813d338fe2db473a7b724",
       "size": 3343,
-      "normalized_sha256": "914dede364f6476e32085312b523a81f25369e7d2712bdfe1546de590cbb05ef"
+      "normalized_sha256": "7840120837d865fc17001ffc8677d3ab5b84a2c2d6b813d338fe2db473a7b724"
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "2200c666b8acb552099c081c7fc339d93e28e8be955fef85fff1d2d6f9ba10b0",
-      "size": 22081,
-      "normalized_sha256": "2200c666b8acb552099c081c7fc339d93e28e8be955fef85fff1d2d6f9ba10b0"
+      "sha256": "759ac9556ac61d1edcb723292ee26427429652155f319f16ca83f2e2c6cb8712",
+      "size": 22106,
+      "normalized_sha256": "759ac9556ac61d1edcb723292ee26427429652155f319f16ca83f2e2c6cb8712"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -71,15 +71,15 @@
     },
     "docs/功能与平台差异.md": {
       "role": "index",
-      "sha256": "9a061898523579def69ff8827d7a3e9882c2c3fc0ff48cd1a7de6f184e33e386",
+      "sha256": "2d9b7e167b6aba0411c70dea82d37116bb9cc37426df5af2afc05ca5e55fa38b",
       "size": 2959,
-      "normalized_sha256": "9a061898523579def69ff8827d7a3e9882c2c3fc0ff48cd1a7de6f184e33e386"
+      "normalized_sha256": "2d9b7e167b6aba0411c70dea82d37116bb9cc37426df5af2afc05ca5e55fa38b"
     },
     "docs/开发与验证.md": {
       "role": "index",
-      "sha256": "f5d1e27b706f29e7dcb4779f8b1a4c08925935054cbbe1f6b295d2677712a04f",
+      "sha256": "393598a2a0f1923782b73be8776e3f2631764a0b46a680bdb4ecfd4e761de4e0",
       "size": 6256,
-      "normalized_sha256": "f5d1e27b706f29e7dcb4779f8b1a4c08925935054cbbe1f6b295d2677712a04f"
+      "normalized_sha256": "393598a2a0f1923782b73be8776e3f2631764a0b46a680bdb4ecfd4e761de4e0"
     },
     "docs/接入指南.md": {
       "role": "index",
@@ -154,9 +154,9 @@
     },
     "ohos/build-profile.json5": {
       "role": "index",
-      "sha256": "711f7d15719f28a5d1c1e17c00929affc449e2d946dbb0cb649fe882c88f1407",
+      "sha256": "d74f79a3d1456a8e3647231b94e0a7a735dc1d83af1791bab38a6e116bd1be96",
       "size": 340,
-      "normalized_sha256": "711f7d15719f28a5d1c1e17c00929affc449e2d946dbb0cb649fe882c88f1407"
+      "normalized_sha256": "d74f79a3d1456a8e3647231b94e0a7a735dc1d83af1791bab38a6e116bd1be96"
     },
     "ohos/hvigor/hvigor-config.json5": {
       "role": "index",
@@ -178,9 +178,9 @@
     },
     "ohos/storage-native/CHANGELOG.md": {
       "role": "index",
-      "sha256": "c52115fb770400436a99589da3d13e30664a7b379aaf4f0f284b014dc076efd6",
-      "size": 889,
-      "normalized_sha256": "c52115fb770400436a99589da3d13e30664a7b379aaf4f0f284b014dc076efd6"
+      "sha256": "edb41ce493bce5237ba5d208ed83a79dbb452dcc12904ad83a22cd7757493a7e",
+      "size": 1030,
+      "normalized_sha256": "edb41ce493bce5237ba5d208ed83a79dbb452dcc12904ad83a22cd7757493a7e"
     },
     "ohos/storage-native/Index.ets": {
       "role": "index",
@@ -196,9 +196,9 @@
     },
     "ohos/storage-native/README.md": {
       "role": "index",
-      "sha256": "f20938ba302a1f4cabd4c8f6f6755c1f22e80f294335c8158f9d1c11ac210af6",
+      "sha256": "108e08a61ac4c559c255ae4af5faed2b7c9f0b3d417b2925d30dcbd2e4f73db1",
       "size": 1325,
-      "normalized_sha256": "f20938ba302a1f4cabd4c8f6f6755c1f22e80f294335c8158f9d1c11ac210af6"
+      "normalized_sha256": "108e08a61ac4c559c255ae4af5faed2b7c9f0b3d417b2925d30dcbd2e4f73db1"
     },
     "ohos/storage-native/build-profile.json5": {
       "role": "index",
@@ -214,9 +214,9 @@
     },
     "ohos/storage-native/oh-package.json5": {
       "role": "index",
-      "sha256": "1b2c6b1309e8742aceb4315b4aa33fe964fdf2de3b47655440e9e62d2ab9caef",
+      "sha256": "74d07ab29a2ec7a37b3a624d0a9cf3da2ad163f8c83e87823aac2c5a85c15af4",
       "size": 367,
-      "normalized_sha256": "1b2c6b1309e8742aceb4315b4aa33fe964fdf2de3b47655440e9e62d2ab9caef"
+      "normalized_sha256": "74d07ab29a2ec7a37b3a624d0a9cf3da2ad163f8c83e87823aac2c5a85c15af4"
     },
     "ohos/storage-native/src/main/ets/NativeMmkvStorage.ets": {
       "role": "index",
@@ -406,9 +406,9 @@
     },
     "verification-ohos/build-profile.json5": {
       "role": "index",
-      "sha256": "aad7fb79c426f318e0541368a5ab14f5e3aaefe52e045f54652fa642aab6ab92",
+      "sha256": "d506c45ae5d4d75fae3194f245e454d9fd57d57c33ad9fc9d6475c6cbbd9737f",
       "size": 336,
-      "normalized_sha256": "aad7fb79c426f318e0541368a5ab14f5e3aaefe52e045f54652fa642aab6ab92"
+      "normalized_sha256": "d506c45ae5d4d75fae3194f245e454d9fd57d57c33ad9fc9d6475c6cbbd9737f"
     },
     "verification-ohos/consumer/Index.ets": {
       "role": "index",
@@ -430,9 +430,9 @@
     },
     "verification-ohos/consumer/oh-package.json5": {
       "role": "index",
-      "sha256": "188099e23163d58935977d03e53fe9904a2e09b03b6a79229905c16c0f6c198e",
+      "sha256": "f65b86baf898a15f44e7a03cc720c9aaa7d814163568c168339d4e9bfd5662e9",
       "size": 135,
-      "normalized_sha256": "188099e23163d58935977d03e53fe9904a2e09b03b6a79229905c16c0f6c198e"
+      "normalized_sha256": "f65b86baf898a15f44e7a03cc720c9aaa7d814163568c168339d4e9bfd5662e9"
     },
     "verification-ohos/consumer/src/main/module.json5": {
       "role": "index",
